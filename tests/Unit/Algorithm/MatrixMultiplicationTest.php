@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Tests\Unit\Algorithm;
 
+use App\Algorithm\AlgorithmRegistry;
 use App\Algorithm\MatrixMultiplication;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
@@ -112,5 +113,13 @@ final class MatrixMultiplicationTest extends TestCase
         $this->expectException(\InvalidArgumentException::class);
 
         $this->matmul->execute($entrada);
+    }
+
+    public function testElRegistroPorDefectoDevuelveMatrixMultiplication(): void
+    {
+        $this->assertInstanceOf(
+            MatrixMultiplication::class,
+            AlgorithmRegistry::withDefaults()->get('matmul'),
+        );
     }
 }
